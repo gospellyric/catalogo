@@ -71,7 +71,7 @@
 <main>
   <div>
     <h1>Painel de <span>cadastro</span></h1>
-    <p class="sub">Cadastre músicas no catálogo sem mexer em código: preencha, escolha a imagem e clique em publicar. O nome da música entra na imagem automaticamente.</p>
+    <p class="sub">Cadastre músicas no catálogo sem mexer em código: preencha, escolha a imagem e clique em publicar. O nome da música e o artista aparecem embaixo da imagem, no card.</p>
   </div>
 
   <section class="card">
@@ -121,9 +121,9 @@
     <input id="imagem" type="file" accept="image/*">
     <label for="posicao">NOME DA MÚSICA NA IMAGEM</label>
     <select id="posicao">
-      <option value="topo" selected>Colocar no topo</option>
-      <option value="baixo">Colocar embaixo</option>
-      <option value="nenhum">Já está na imagem (não colocar)</option>
+      <option value="nenhum" selected>Não colocar — nome vai embaixo da imagem</option>
+      <option value="topo">Colocar também no topo da imagem</option>
+      <option value="baixo">Colocar também embaixo, dentro da imagem</option>
     </select>
     <label>PRÉVIA DE COMO VAI FICAR</label>
     <canvas id="preview" width="1280" height="720"></canvas>
