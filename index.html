@@ -210,18 +210,9 @@
 </div>
 
 <script>
-/* ============================================================
-   CATÁLOGO GOSPEL LYRIC
-   Para cadastrar uma música, copie uma linha de exemplo:
-   { titulo:"Nome da Música", artista:"Artista", categoria:"Louvor",
-     imagem:"imagens/nome-da-musica.jpg", previa:"" },
-   - imagem: foto/capa da música (arquivo na pasta "imagens").
-     Se deixar "" a página mostra uma capa dourada com o título.
-   - previa: link de vídeo/Reel (opcional). Se deixar "", sem botão de play.
-   ============================================================ */
-const MUSICAS = [
-  { titulo:"Gratidão", artista:"FHOP", categoria:"", imagem:"imagens/gratidao.jpg", previa:"" },
-];
+/* Catálogo carregado do arquivo musicas.json.
+   Para cadastrar músicas, use o painel admin.html. */
+let MUSICAS = [];
 
 const WHATSAPP = "5595991316820"; // (95) 99131-6820
 
@@ -353,6 +344,10 @@ $("suggestForm").addEventListener("submit", e => {
 
 $("year").textContent = new Date().getFullYear();
 render();
+fetch("musicas.json?v=" + Date.now())
+  .then(r => r.ok ? r.json() : [])
+  .then(list => { MUSICAS = Array.isArray(list) ? list : []; render(); })
+  .catch(() => { MUSICAS = []; render(); });
 </script>
 </body>
 </html>

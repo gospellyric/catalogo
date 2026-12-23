@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Gospel Lyric · Painel de Cadastro</title>
+<style>
+  :root{--bg:#101114;--panel:#1d1c1a;--panel2:#252323;--gold:#D99A16;--amber:#FFB52E;--champagne:#F5E7C5;--text:#f4f1e8;--muted:#a9a49a;--line:#38342c;--green:#25d366;--red:#ff6b5e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+  header{border-bottom:1px solid var(--line);background:rgba(16,17,20,.97);position:sticky;top:0;z-index:10}
+  .header-inner{max-width:980px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--amber),var(--gold));display:flex;align-items:center;justify-content:center;color:#17130a;font-size:20px;font-weight:900}
+  .logo-name{font-size:20px;font-weight:900;letter-spacing:.5px}
+  .logo-name span{color:var(--amber)}
+  .badge{background:var(--gold);color:#17130a;font-size:10px;font-weight:900;letter-spacing:1.5px;padding:4px 9px;border-radius:99px}
+  header a{margin-left:auto;color:var(--amber);font-size:14px;font-weight:700;text-decoration:none}
+  main{max-width:980px;margin:0 auto;padding:26px 16px 70px;display:flex;flex-direction:column;gap:20px}
+  h1{font-size:clamp(28px,5vw,42px);text-transform:uppercase;font-weight:900}
+  h1 span{color:var(--amber)}
+  .sub{color:var(--muted);line-height:1.55;margin-top:8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card h2{font-size:17px;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+  .card h2 .step{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#17130a;align-items:center;justify-content:center;font-size:14px;margin-right:9px;vertical-align:-6px}
+  label{display:block;font-size:11px;font-weight:900;letter-spacing:2px;color:var(--champagne);margin:14px 0 6px}
+  label:first-of-type{margin-top:0}
+  input[type=text],input[type=password],input[type=url],select{width:100%;padding:13px 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:15px;outline:none}
+  input:focus,select:focus{border-color:var(--gold)}
+  input[type=file]{width:100%;padding:12px;border:1px dashed var(--line);border-radius:10px;background:var(--panel2);color:var(--muted);font-size:14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+  .btn{background:linear-gradient(135deg,var(--amber),var(--gold));color:#17130a;border:none;padding:14px 22px;border-radius:12px;font-weight:900;letter-spacing:.5px;font-size:15px;cursor:pointer;width:100%;margin-top:18px}
+  .btn:hover{filter:brightness(1.07)}
+  .btn:disabled{opacity:.5;cursor:wait}
+  .btn-ghost{background:none;border:1px solid var(--line);color:var(--text);padding:11px 18px;border-radius:12px;font-weight:700;cursor:pointer;margin-top:10px;width:100%}
+  .btn-green{background:var(--green);color:#0b2e18}
+  .status{margin-top:14px;padding:13px 15px;border-radius:10px;font-size:14px;line-height:1.5;display:none}
+  .status.show{display:block}
+  .status.ok{background:rgba(37,211,102,.13);border:1px solid rgba(37,211,102,.5);color:#b9f4cf}
+  .status.err{background:rgba(255,107,94,.12);border:1px solid rgba(255,107,94,.55);color:#ffc4bd}
+  .status.info{background:rgba(255,181,46,.1);border:1px solid rgba(255,181,46,.45);color:var(--champagne)}
+  .status a{color:var(--amber);font-weight:700}
+  details{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.65}
+  summary{cursor:pointer;color:var(--amber);font-weight:700}
+  details ol{margin:10px 0 4px 20px}
+  details a{color:var(--amber)}
+  .hint{color:var(--muted);font-size:13px;margin-top:7px;line-height:1.5}
+  canvas{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#2c2110,#17130a);border:1px solid var(--line);border-radius:12px;display:block;margin-top:8px}
+  .song{display:flex;gap:13px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+  .song:last-child{border-bottom:none}
+  .song img{width:88px;height:50px;object-fit:cover;border-radius:8px;background:#2c2110;flex-shrink:0}
+  .song .ph{width:88px;height:50px;border-radius:8px;background:linear-gradient(135deg,#2c2110,#17130a);color:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .song b{display:block;text-transform:uppercase;font-size:14px}
+  .song span{color:var(--muted);font-size:13px}
+  .song button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--red);padding:8px 13px;border-radius:9px;font-weight:700;cursor:pointer;flex-shrink:0}
+  .empty{color:var(--muted);line-height:1.55}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 34px}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <span class="logo-mark">▶</span>
+    <span class="logo-name">GOSPEL <span>LYRIC</span></span>
+    <span class="badge">PAINEL</span>
+    <a href="./" target="_blank" rel="noopener">Ver catálogo ↗</a>
+  </div>
+</header>
+
+<main>
+  <div>
+    <h1>Painel de <span>cadastro</span></h1>
+    <p class="sub">Cadastre músicas no catálogo sem mexer em código: preencha, escolha a imagem e clique em publicar. O nome da música entra na imagem automaticamente.</p>
+  </div>
+
+  <section class="card">
+    <h2><span class="step">1</span>Chave de acesso do GitHub</h2>
+    <label for="token">CHAVE (TOKEN)</label>
+    <input id="token" type="password" placeholder="Cole aqui a chave criada no GitHub" autocomplete="off">
+    <p class="hint">A chave fica salva só neste navegador, neste aparelho. Nunca envie a chave pelo WhatsApp ou pelo chat.</p>
+    <button class="btn" id="btnConnect" type="button">CONECTAR E CARREGAR CATÁLOGO</button>
+    <button class="btn-ghost" id="btnDisconnect" type="button" hidden>Desconectar (apagar chave deste navegador)</button>
+    <div class="status" id="tokenStatus"></div>
+    <details>
+      <summary>Como criar a chave (só na primeira vez)</summary>
+      <ol>
+        <li>Entre na sua conta do GitHub e abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">criar chave de acesso</a>.</li>
+        <li>Em <b>Token name</b>, escreva: Painel Gospel Lyric.</li>
+        <li>Em <b>Expiration</b>, escolha o prazo que preferir (ex.: 1 ano).</li>
+        <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e selecione <b>gospellyric/catalogo</b>.</li>
+        <li>Em <b>Permissions → Repository permissions → Contents</b>, escolha <b>Read and write</b>.</li>
+        <li>Clique em <b>Generate token</b>, copie a chave e cole no campo acima.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">2</span>Nova música</h2>
+    <div class="row">
+      <div>
+        <label for="titulo">NOME DA MÚSICA *</label>
+        <input id="titulo" type="text" placeholder="Ex.: Gratidão">
+      </div>
+      <div>
+        <label for="artista">ARTISTA *</label>
+        <input id="artista" type="text" placeholder="Ex.: FHOP">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="categoria">CATEGORIA (OPCIONAL)</label>
+        <input id="categoria" type="text" placeholder="Ex.: Natal, Louvor, Adoração">
+      </div>
+      <div>
+        <label for="previa">LINK DE PRÉVIA (OPCIONAL)</label>
+        <input id="previa" type="url" placeholder="Link do Reel/vídeo">
+      </div>
+    </div>
+    <label for="imagem">IMAGEM DA MÚSICA *</label>
+    <input id="imagem" type="file" accept="image/*">
+    <label for="posicao">NOME DA MÚSICA NA IMAGEM</label>
+    <select id="posicao">
+      <option value="topo" selected>Colocar no topo</option>
+      <option value="baixo">Colocar embaixo</option>
+      <option value="nenhum">Já está na imagem (não colocar)</option>
+    </select>
+    <label>PRÉVIA DE COMO VAI FICAR</label>
+    <canvas id="preview" width="1280" height="720"></canvas>
+    <button class="btn btn-green" id="btnPublish" type="button">PUBLICAR NO CATÁLOGO</button>
+    <div class="status" id="publishStatus"></div>
+  </section>
+
+  <section class="card">
+    <h2>Músicas no catálogo</h2>
+    <div id="songList"><p class="empty">Conecte com a chave acima para carregar a lista.</p></div>
+    <div class="status" id="listStatus"></div>
+  </section>
+</main>
+
+<footer>Gospel Lyric · Painel de cadastro do catálogo</footer>
+
+<script>
+const OWNER = "gospellyric";
+const REPO = "catalogo";
+const BRANCH = "main";
+const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+
+const $ = id => document.getElementById(id);
+let catalog = [];
+let imageBitmap = null;
+
+const esc = s => (s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slugify = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "musica";
+const textToBase64 = t => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
+const base64ToText = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,"")), c => c.charCodeAt(0)));
+
+function showStatus(id, type, html){
+  const el = $(id);
+  el.className = "status show " + type;
+  el.innerHTML = html;
+}
+function hideStatus(id){ $(id).className = "status"; }
+
+function token(){ return $("token").value.trim(); }
+
+async function api(path, options = {}){
+  const res = await fetch(API + path, {
+    ...options,
+    headers: {
+      "Accept": "application/vnd.github+json",
+      "Authorization": "Bearer " + token(),
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(options.headers || {})
+    }
+  });
+  if(res.status === 404 && options.allow404) return null;
+  if(!res.ok){
+    let detail = "";
+    try { detail = (await res.json()).message || ""; } catch(e){}
+    if(res.status === 401) throw new Error("Chave recusada pelo GitHub. Confira se copiou a chave inteira e se ela não venceu.");
+    if(res.status === 403) throw new Error("A chave não tem permissão para publicar. Ela precisa de Contents: Read and write no repositório gospellyric/catalogo.");
+    throw new Error(`GitHub respondeu erro ${res.status}. ${detail}`);
+  }
+  return res.json();
+}
+
+async function getFile(path){
+  return api(`/contents/${path}?ref=${BRANCH}`, { allow404: true });
+}
+
+async function putFile(path, base64, message, sha){
+  return api(`/contents/${path}`, {
+    method: "PUT",
+    body: JSON.stringify({ message, content: base64, branch: BRANCH, ...(sha ? { sha } : {}) })
+  });
+}
+
+async function loadCatalog(){
+  const file = await getFile("musicas.json");
+  if(!file){ catalog = []; }
+  else {
+    try { catalog = JSON.parse(base64ToText(file.content)); }
+    catch(e){ catalog = []; }
+    if(!Array.isArray(catalog)) catalog = [];
+  }
+  renderList();
+  return file;
+}
+
+function renderList(){
+  if(!catalog.length){
+    $("songList").innerHTML = '<p class="empty">Nenhuma música cadastrada ainda.</p>';
+    return;
+  }
+  $("songList").innerHTML = catalog.map((m,i) => `
+    <div class="song">
+      ${m.imagem ? `<img src="${esc(m.imagem)}?v=${Date.now()}" alt="" onerror="this.outerHTML='<span class=ph>▶</span>'">` : '<span class="ph">▶</span>'}
+      <div><b>${i+1}. ${esc(m.titulo)}</b><span>${esc(m.artista||"")}${m.categoria ? " · " + esc(m.categoria) : ""}</span></div>
+      <button type="button" data-del="${i}">Excluir</button>
+    </div>`).join("");
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => deleteSong(Number(b.dataset.del)));
+}
+
+async function connect(){
+  if(!token()){ showStatus("tokenStatus","err","Cole a chave de acesso primeiro."); return; }
+  $("btnConnect").disabled = true;
+  showStatus("tokenStatus","info","Conectando ao GitHub…");
+  try {
+    await api("");
+    localStorage.setItem("gl_token", token());
+    $("btnDisconnect").hidden = false;
+    await loadCatalog();
+    showStatus("tokenStatus","ok",`Conectado! Catálogo carregado com <b>${catalog.length}</b> música(s). Agora é só cadastrar abaixo.`);
+  } catch(e){
+    showStatus("tokenStatus","err",esc(e.message));
+  } finally {
+    $("btnConnect").disabled = false;
+  }
+}
+
+function drawPreview(){
+  const canvas = $("preview");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const grad = ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,"#2c2110"); grad.addColorStop(1,"#17130a");
+  ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+
+  if(imageBitmap){
+    const scale = Math.max(W / imageBitmap.width, H / imageBitmap.height);
+    const w = imageBitmap.width * scale, h = imageBitmap.height * scale;
+    ctx.drawImage(imageBitmap, (W-w)/2, (H-h)/2, w, h);
+  } else {
+    ctx.fillStyle = "#D99A16";
+    ctx.font = "900 64px Arial";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("▶", W/2, H/2 - 30);
+    ctx.fillStyle = "#a9a49a";
+    ctx.font = "400 30px Arial";
+    ctx.fillText("Escolha a imagem da música", W/2, H/2 + 42);
+  }
+
+  const titulo = $("titulo").value.trim().toUpperCase();
+  const pos = $("posicao").value;
+  if(titulo && pos !== "nenhum"){
+    let size = 96;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const setFont = s => ctx.font = `900 ${s}px Arial, Helvetica, sans-serif`;
+    setFont(size);
+    while(ctx.measureText(titulo).width * 0.78 > W - 180 && size > 34){ size -= 4; setFont(size); }
+    const textW = ctx.measureText(titulo).width * 0.78;
+    const barW = textW + 92, barH = size * 1.42;
+    const x = (W - barW) / 2;
+    const y = pos === "baixo" ? H - barH - 34 : 34;
+    ctx.fillStyle = "#000";
+    ctx.fillRect(x, y, barW, barH);
+    ctx.save();
+    ctx.translate(W/2, y + barH/2 + 2);
+    ctx.scale(0.78, 1);
+    ctx.fillStyle = "#fff";
+    ctx.fillText(titulo, 0, 0);
+    ctx.restore();
+  }
+}
+
+async function publish(){
+  hideStatus("publishStatus");
+  const titulo = $("titulo").value.trim();
+  const artista = $("artista").value.trim();
+  const categoria = $("categoria").value.trim();
+  const previa = $("previa").value.trim();
+  if(!token()){ showStatus("publishStatus","err","Conecte com a chave de acesso no passo 1 primeiro."); return; }
+  if(!titulo || !artista){ showStatus("publishStatus","err","Preencha o nome da música e o artista."); return; }
+  if(!imageBitmap){ showStatus("publishStatus","err","Escolha a imagem da música."); return; }
+
+  $("btnPublish").disabled = true;
+  try {
+    showStatus("publishStatus","info","Publicando imagem…");
+    drawPreview();
+    const blob = await new Promise(r => $("preview").toBlob(r, "image/jpeg", 0.88));
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    let binary = "";
+    bytes.forEach(b => binary += String.fromCharCode(b));
+    const imageBase64 = btoa(binary);
+    const imagePath = `imagens/${slugify(titulo)}.jpg`;
+    const existingImage = await getFile(imagePath);
+    await putFile(imagePath, imageBase64, `Imagem ${titulo}`, existingImage ? existingImage.sha : null);
+
+    showStatus("publishStatus","info","Imagem enviada. Atualizando o catálogo…");
+    const file = await loadCatalog();
+    const dup = catalog.some(m =>
+      (m.titulo||"").toLowerCase() === titulo.toLowerCase() &&
+      (m.artista||"").toLowerCase() === artista.toLowerCase());
+    if(dup){
+      showStatus("publishStatus","err",`<b>${esc(titulo)} — ${esc(artista)}</b> já está no catálogo. A imagem foi atualizada, mas a música não foi duplicada.`);
+      renderList();
+      return;
+    }
+    catalog.push({ titulo, artista, categoria, imagem: imagePath, previa });
+    await putFile("musicas.json", textToBase64(JSON.stringify(catalog)), `Adiciona ${titulo} - ${artista}`, file ? file.sha : null);
+    renderList();
+    showStatus("publishStatus","ok",`Publicado! <b>${esc(titulo)} — ${esc(artista)}</b> já entrou no catálogo. <a href="./" target="_blank" rel="noopener">Abrir o catálogo</a> (pode levar 1 minuto pra atualizar).`);
+    $("titulo").value = ""; $("artista").value = ""; $("categoria").value = ""; $("previa").value = "";
+    $("imagem").value = ""; imageBitmap = null; drawPreview();
+  } catch(e){
+    showStatus("publishStatus","err",esc(e.message));
+  } finally {
+    $("btnPublish").disabled = false;
+  }
+}
+
+async function deleteSong(index){
+  const m = catalog[index];
+  if(!m) return;
+  if(!confirm(`Excluir "${m.titulo} — ${m.artista}" do catálogo?`)) return;
+  try {
+    const file = await loadCatalog();
+    const freshIndex = catalog.findIndex(x => x.titulo === m.titulo && x.artista === m.artista);
+    if(freshIndex < 0){ showStatus("listStatus","err","Essa música já não está no catálogo."); renderList(); return; }
+    catalog.splice(freshIndex, 1);
+    await putFile("musicas.json", textToBase64(JSON.stringify(catalog)), `Remove ${m.titulo} - ${m.artista}`, file ? file.sha : null);
+    renderList();
+    showStatus("listStatus","ok",`<b>${esc(m.titulo)}</b> foi excluída do catálogo.`);
+  } catch(e){
+    showStatus("listStatus","err",esc(e.message));
+  }
+}
+
+$("btnConnect").onclick = connect;
+$("btnDisconnect").onclick = () => {
+  localStorage.removeItem("gl_token");
+  $("token").value = "";
+  $("btnDisconnect").hidden = true;
+  showStatus("tokenStatus","info","Chave apagada deste navegador.");
+};
+$("btnPublish").onclick = publish;
+$("titulo").addEventListener("input", drawPreview);
+$("posicao").addEventListener("change", drawPreview);
+$("imagem").addEventListener("change", async e => {
+  const file = e.target.files[0];
+  if(!file){ imageBitmap = null; drawPreview(); return; }
+  try {
+    imageBitmap = await createImageBitmap(file);
+  } catch(err){
+    const url = URL.createObjectURL(file);
+    imageBitmap = await new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = url;
+    });
+  }
+  drawPreview();
+});
+
+const saved = localStorage.getItem("gl_token");
+if(saved){ $("token").value = saved; $("btnDisconnect").hidden = false; connect(); }
+drawPreview();
+</script>
+</body>
+</html>
