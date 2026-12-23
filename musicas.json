@@ -1,1 +1,23 @@
-[{"artista": "FHOP", "categoria": "", "imagem": "imagens/gratidao.jpg", "previa": "", "titulo": "Gratidão"}, {"titulo": "Labareda", "artista": "Jefferson & Suellen", "categoria": "", "imagem": "imagens/labareda.jpg", "previa": ""}]
+[
+  {
+    "artista": "FHOP",
+    "categoria": "",
+    "imagem": "imagens/gratidao.jpg",
+    "previa": "",
+    "titulo": "Gratidão"
+  },
+  {
+    "titulo": "Labareda",
+    "artista": "Jefferson & Suellen",
+    "categoria": "",
+    "imagem": "imagens/labareda.jpg",
+    "previa": ""
+  },
+  {
+    "titulo": "Pai Nosso",
+    "artista": "Pedras Vivas",
+    "categoria": "",
+    "imagem": "imagens/pai-nosso.jpg",
+    "previa": ""
+  }
+]
