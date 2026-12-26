@@ -65,7 +65,7 @@
   .card:hover{transform:translateY(-2px);border-color:#5a4d2e}
   .card.selected{border-color:var(--amber)}
   .card-img{display:block;position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#2c2110,#17130a);overflow:hidden}
-  .card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .card-img img,.card-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .card-img .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--gold);padding:14px;text-align:center}
   .card-img .placeholder .play{font-size:30px}
   .card-img .placeholder .t{font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:var(--champagne);font-size:15px;line-height:1.25}
@@ -258,7 +258,9 @@ function renderGrid(){
   $("grid").innerHTML = list.map(m => `
     <button type="button" class="card ${selected.has(m.idx)?"selected":""}" data-idx="${m.idx}" aria-pressed="${selected.has(m.idx)}">
       <span class="card-img">
-        ${m.imagem
+        ${m.video
+          ? `<video src="${esc(m.video)}" ${m.imagem ? `poster="${esc(m.imagem)}"` : ""} autoplay muted loop playsinline preload="metadata" aria-label="Prévia em vídeo de ${esc(m.titulo)}"></video>`
+          : m.imagem
           ? `<img src="${esc(m.imagem)}" alt="${esc(m.titulo)}" loading="lazy" onerror="this.outerHTML='<span class=placeholder><span class=play>▶</span><span class=t>${esc(m.titulo)}</span></span>'">`
           : `<span class="placeholder"><span class="play">▶</span><span class="t">${esc(m.titulo)}</span></span>`}
         <span class="num-badge">${m.idx+1}</span>
@@ -276,6 +278,18 @@ function renderGrid(){
     selected.has(i) ? selected.delete(i) : selected.add(i);
     render();
   });
+  // Prévias em vídeo: tocam só quando o card está visível na tela
+  if (window.__videoObserver) window.__videoObserver.disconnect();
+  const videos = document.querySelectorAll(".card-img video");
+  if ("IntersectionObserver" in window) {
+    window.__videoObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.play().catch(() => {}); }
+        else { e.target.pause(); }
+      });
+    }, { threshold: 0.25 });
+    videos.forEach(v => window.__videoObserver.observe(v));
+  }
 }
 
 function renderSelection(){
